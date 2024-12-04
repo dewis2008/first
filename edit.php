@@ -129,7 +129,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
           <?php foreach ($languageList as $language): ?>
             <label class="radio-label">
               <input type="radio" name="language" value="<?= $language['languageID'] ?>"
-                <?= ($person['PersonLanguage'] == $language['languageID']) ? 'checked' : '' ?> required>
+                <?= (strtolower($person['PersonLanguage']) == strtolower($language['languageName'])) ? 'checked' : '' ?> required>
               <?= htmlspecialchars($language['languageName']) ?>
             </label>
           <?php endforeach; ?>
