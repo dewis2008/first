@@ -124,15 +124,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       </div>
 
       <div class="form-group">
-        <label for="language">Language:</label>
-        <select id="language" name="language" required>
+        <label>Language:</label>
+        <div class="radio-group">
           <?php foreach ($languageList as $language): ?>
-            <option value="<?= $language['languageID'] ?>"
-              <?= ($person['PersonLanguage'] == $language['languageID']) ? 'selected' : '' ?>>
+            <label class="radio-label">
+              <input type="radio" name="language" value="<?= $language['languageID'] ?>"
+                <?= ($person['PersonLanguage'] == $language['languageID']) ? 'checked' : '' ?> required>
               <?= htmlspecialchars($language['languageName']) ?>
-            </option>
+            </label>
           <?php endforeach; ?>
-        </select>
+        </div>
       </div>
 
       <div class="form-group">
